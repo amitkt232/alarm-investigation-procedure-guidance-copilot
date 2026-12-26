@@ -1,0 +1,49 @@
+﻿Coverage generated on 2026-12-26
+Test run: 34 passed; RUN_LIVE_E2E=1
+
+Full project coverage (including test files):
+Name                                          Stmts   Miss  Cover   Missing
+---------------------------------------------------------------------------
+apps\__init__.py                                  0      0   100%
+apps\backend\__init__.py                          0      0   100%
+apps\backend\alarm_simulator.py                 132      4    97%   85, 87, 91, 93
+apps\backend\config.py                           14      0   100%
+apps\backend\main.py                             29      7    76%   35-43
+apps\backend\orchestrator.py                    147     20    86%   55-67, 85-86, 107, 118, 136, 179-180, 264-270, 376-383, 391
+connectors\__init__.py                            0      0   100%
+connectors\alarm_api.py                          47      9    81%   38, 41, 43, 45, 48, 52, 56, 60, 62
+rag\__init__.py                                   0      0   100%
+rag\retrieval\__init__.py                         0      0   100%
+rag\retrieval\service.py                         79      8    90%   24, 41-50, 71, 95
+rag\tests\test_rag_design.py                      9      0   100%
+tests\conftest.py                                 3      0   100%
+tests\e2e\test_acceptance_contract.py             7      0   100%
+tests\e2e\test_live_acceptance.py                13      0   100%
+tests\integration\test_api_workflow.py            9      0   100%
+tests\integration\test_postman_contract.py       43      0   100%
+tests\unit\test_alarm_connector.py               73      0   100%
+tests\unit\test_alarm_simulator.py               34      0   100%
+tests\unit\test_backend_api.py                   13      0   100%
+tests\unit\test_mcp_server_contract.py           22      0   100%
+tests\unit\test_orchestrator.py                 102      0   100%
+tests\unit\test_orchestrator_rag_binding.py      29      0   100%
+tests\unit\test_rag_retrieval.py                 82      0   100%
+---------------------------------------------------------------------------
+TOTAL                                           887     48    95%
+
+Application-only coverage (test files excluded):
+Name                              Stmts   Miss  Cover   Missing
+---------------------------------------------------------------
+apps\__init__.py                      0      0   100%
+apps\backend\__init__.py              0      0   100%
+apps\backend\alarm_simulator.py     132      4    97%   85, 87, 91, 93
+apps\backend\config.py               14      0   100%
+apps\backend\main.py                 29      7    76%   35-43
+apps\backend\orchestrator.py        147     20    86%   55-67, 85-86, 107, 118, 136, 179-180, 264-270, 376-383, 391
+connectors\__init__.py                0      0   100%
+connectors\alarm_api.py              47      9    81%   38, 41, 43, 45, 48, 52, 56, 60, 62
+rag\__init__.py                       0      0   100%
+rag\retrieval\__init__.py             0      0   100%
+rag\retrieval\service.py             79      8    90%   24, 41-50, 71, 95
+---------------------------------------------------------------
+TOTAL                               448     48    89%
