@@ -1,7 +1,7 @@
 """Deterministic Alarm Management API simulator implementing the supplied Postman contract."""
 from datetime import datetime, timedelta, timezone
 from fastapi import FastAPI, Header, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel
 from typing import Any
 import uuid, os
 

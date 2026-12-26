@@ -1,4 +1,4 @@
-from pathlib import Path
+
 from rag.retrieval.service import DocumentRetriever
 from apps.backend.config import settings
 if __name__ == "__main__":
