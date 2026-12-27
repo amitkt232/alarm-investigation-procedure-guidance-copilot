@@ -1,0 +1,38 @@
+digraph AlarmCopilot {
+  graph [rankdir=LR, bgcolor="white", pad="0.25", nodesep="0.45", ranksep="0.65", fontname="Arial", label="Alarm Investigation and Procedure Guidance Copilot", labelloc=t, fontsize=20];
+  node [shape=box, style="rounded,filled", fontname="Arial", fontsize=10, color="#475569", fillcolor="#F8FAFC", margin="0.14,0.10"];
+  edge [fontname="Arial", fontsize=9, color="#475569", arrowsize=0.7];
+
+  user [label="Operator / Reliability Engineer", fillcolor="#DBEAFE"];
+  gui [label="Streamlit GUI\nChat • metrics • citations • MCP trace", fillcolor="#E0F2FE"];
+  api [label="FastAPI Copilot Backend\nRequest validation • response API", fillcolor="#E0F2FE"];
+  orch [label="Copilot Orchestrator\nTool chaining • RAG • answer composition", fillcolor="#DBEAFE"];
+  mcpclient [label="MCP Client\nlist_tools() • call_tool()", fillcolor="#FEF3C7"];
+  mcpserver [label="Candidate MCP Server\nTyped alarm tools • Streamable HTTP", fillcolor="#FEF3C7"];
+  connector [label="Alarm API Connector\nBearer auth • timeout/retry • trace headers", fillcolor="#FFEDD5"];
+  alarmapi [label="Alarm Management API Simulator\nAssets • alarms • analytics • recommendations", fillcolor="#FFEDD5"];
+
+  docs [label="Sample Document Store\nBFP SOP • troubleshooting • alarm philosophy", fillcolor="#DCFCE7"];
+  ingest [label="RAG Ingestion\nUTF-8 extraction • paragraph chunks\nasset/document metadata • embeddings", fillcolor="#DCFCE7"];
+  chroma [shape=cylinder, label="ChromaDB\nPersistent vector index", fillcolor="#DCFCE7"];
+  retriever [label="RAG Retriever\nVector similarity • asset/global filters\nsource citations", fillcolor="#DCFCE7"];
+  llm [label="Replaceable LLM Provider\nGroq default • xAI/OpenAI options", fillcolor="#F3E8FF"];
+  optional [label="Optional secondary source\n(extension point; not implemented)", style="rounded,dashed,filled", fillcolor="#F1F5F9", color="#94A3B8"];
+  observability [label="Observability\nRequest/trace IDs • tool outcomes • warnings • logs", fillcolor="#F1F5F9"];
+  auth [label="Secrets / Auth Boundary\n.env • bearer token • LLM key", shape=note, fillcolor="#FEE2E2", color="#B91C1C"];
+
+  user -> gui -> api -> orch;
+  orch -> mcpclient [label="Structured alarm-data path"];
+  mcpclient -> mcpserver [label="MCP Streamable HTTP"];
+  mcpserver -> connector -> alarmapi;
+  docs -> ingest -> chroma -> retriever;
+  orch -> retriever [label="Question + resolved asset"];
+  orch -> llm [label="MCP + RAG evidence"];
+  llm -> orch [label="Grounded answer"];
+  orch -> optional [style=dashed, label="optional extension"];
+  orch -> observability [style=dashed, arrowhead=none];
+  mcpserver -> auth [style=dashed, arrowhead=none];
+  connector -> auth [style=dashed, arrowhead=none];
+  api -> auth [style=dashed, arrowhead=none];
+  gui -> api [label="HTTP", constraint=false, style=dotted];
+}

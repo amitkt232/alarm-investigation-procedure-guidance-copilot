@@ -1,0 +1,30 @@
+
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install project and test dependencies (CPU-only PyTorch)
+        run: |
+          python -m pip install --upgrade pip
+          printf "torch==2.6.0+cpu\nnumpy==1.26.4\n" > constraints-ci.txt
+          python -m pip install --constraint constraints-ci.txt --extra-index-url https://download.pytorch.org/whl/cpu -e ".[dev]"
+
+      - name: Static checks
+        run: ruff check . --select E9,F63,F7,F82,F401,F821
+
+      - name: Unit, integration and contract tests
+        run: pytest -q
+
+      - name: Validate Compose configuration
+        run: docker compose config --quiet

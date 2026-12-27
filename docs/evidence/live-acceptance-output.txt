@@ -1,0 +1,429 @@
+Skip to main content
+Investigation scope
+Asset
+
+Boiler Feed Pump 101
+Lookback (days)
+
+90
+
+
+The assistant retrieves information only. It does not issue plant control commands.
+
+⚙️ Alarm Investigation and Procedure Guidance Copilot
+Evidence-backed decision support • MCP alarm tools + document RAG
+
+Investigate recurring high-severity alarms for Boiler Feed Pump 101 over the last 90 days. Identify recurring alarm patterns and likely contributing factors. Retrieve the relevant operating procedure and alarm philosophy documents. Provide recommended actions with supporting evidence and document citations. Clearly distinguish observed facts from potential causes.
+
+Investigation Summary – Boiler Feed Pump 101 (BFP‑101)
+Time window examined: last 90 days (≈ 2026‑10‑18 → 2026‑12‑25)
+
+1. Observed Facts (derived only from the supplied alarm log and document excerpts)
+Alarm name	Severity	Occurrences in window	Latest status	First‑/last‑recorded time
+Discharge Pressure Low	critical (most recent) / high (earlier)	6	Active (critical, 2026‑12‑25)	2026‑10‑26 → 2026‑12‑25
+Suction Pressure Low	high / critical (2026‑11‑15)	6	Active (high, 2026‑12‑21)	2026‑10‑22 → 2026‑12‑21
+Bearing Temperature High	high / critical (2026‑12‑05)	6	Cleared (critical, 2026‑12‑05/06)	2026‑10‑18 → 2026‑12‑05
+All 18 alarms are flagged as “recurring operating alarms – verify process conditions and equipment health.”
+
+The system summary reports
+
+* ‑ recurring_rate = 1.0 (every occurrence repeats)
+* ‑ average acknowledgement delay ≈ 8 min*
+
+These data show a continuous pattern of low‑pressure and bearing‑temperature alarms occurring roughly every 4‑5 days, sometimes overlapping (e.g., pressure low followed by bearing‑temp high).
+
+2. Potential Contributing Factors (hypotheses, not proven facts)
+Hypothesis	Reasoning (linked to observed pattern)	Supporting document excerpt
+Inadequate suction supply or blocked suction strainer	Low suction pressure repeatedly triggers both suction‑low and discharge‑low alarms; a blocked strainer raises differential pressure and reduces flow.	“Verify that the suction source is available, suction isolation valves are in their required positions, and the suction strainer differential pressure is within the approved limit.” – bfp‑101‑operating‑procedure.md, chunk‑2
+Improper valve lineup or valve leakage	Incorrect valve positions can create upstream restriction or downstream demand spikes, producing low discharge pressure.	“Check the pressure instruments against a trusted local indication … Review suction pressure, flow, motor current, and recent operating changes together before assigning a cause.” – bfp‑101‑operating‑procedure.md, chunk‑3
+Air ingress in the suction line	Air pockets lower effective suction pressure and can cause cavitation, leading to bearing overheating.	“A low discharge pressure alarm can be associated with … air ingress …” – bfp‑101‑operating‑procedure.md, chunk‑3
+Pump wear or internal seal degradation	Progressive wear reduces head generation, giving low discharge pressure; seal leakage can increase bearing temperature.	“If bearing temperature or vibration alarms occur with pressure deviations, inspect trends and equipment condition.” – bfp‑101‑operating‑procedure.md, chunk‑4
+Instrument or alarm configuration fault	Repeated alarms could be caused by drift or mis‑set alarm limits rather than an actual process deviation.	“Repeated alarms should be investigated for … instrument faults, configuration issues …” – alarm‑philosophy.md, chunk‑2
+External process demand change (e.g., boiler load swing)	Sudden downstream demand changes can momentarily drop discharge pressure and increase bearing load.	“Review suction pressure, flow, motor current, and recent operating changes together before assigning a cause.” – bfp‑101‑operating‑procedure.md, chunk‑3
+3. Recommended Actions – Evidence‑Based
+Action	Evidence supporting the action	Comments / Gap to API recommendation
+1. Gather and review process trend data (suction & discharge pressure, flow, motor current, bearing temperature, vibration) for the 30 min before and after each alarm.	“Review suction pressure, flow, motor current, and recent operating changes together before assigning a cause.” – bfp‑101‑operating‑procedure.md, chunk‑3	Fully aligned with API recommendation to “Verify suction and discharge pressure against approved operating limits.”
+2. Compare pressure transmitter readings with a trusted local (hand‑held) indication where the site procedure permits.	“Check the pressure instruments against a trusted local indication where the site procedure permits.” – bfp‑101‑operating‑procedure.md, chunk‑3	Aligns with API step “Verify suction and discharge pressure …”.
+3. Inspect suction strainer differential pressure and clean/replace if > approved limit.	“Verify … the suction strainer differential pressure is within the approved limit.” – bfp‑101‑operating‑procedure.md, chunk‑2	Matches API “Confirm suction strainer condition.”
+4. Confirm valve lineup (suction isolation, discharge control valves) are in correct positions; log any recent valve moves.	Same as #3 reference (valve positions) – bfp‑101‑operating‑procedure.md, chunk‑2	Matches API “Check … valve lineup.”
+5. Look for evidence of air ingress (e.g., sudden pressure spikes, audible cavitation, air‑separator trips).	“A low discharge pressure alarm can be associated with … air ingress.” – bfp‑101‑operating‑procedure.md, chunk‑3	Not explicitly in API list – additional check (no extra authorization needed if within normal troubleshooting scope).
+**6. Evaluate bearing temperature and vibration		
+High / critical alarms
+18
+Avg. acknowledgement delay
+8.3 min
+MCP tool calls
+7
+Alarm findings and API recommendations
+
+{
+"asset":{
+"asset_id":"BFP-101"
+"name":"Boiler Feed Pump 101"
+"unit":"Unit 2"
+"area":"Boiler House"
+"type":"Pump"
+"criticality":"A"
+"site":"EastRefinery"
+"related_assets":[
+0:"MOTOR-101"
+1:"BFP-102"
+]
+"description":"Boiler feed water pump serving Unit 2."
+}
+"priority":{
+"alarm_id":"ALM-BFP101-001"
+"priority_score":90
+"priority":"P1"
+"factors":[
+0:"severity"
+1:"asset criticality"
+2:"recurrence"
+]
+}
+"correlation":{
+"method":"cooccurrence"
+"correlated_patterns":[
+0:{
+"alarm_name":"Discharge Pressure Low"
+"occurrences":6
+"relationship":"recurring on investigated asset"
+}
+1:{
+"alarm_name":"Suction Pressure Low"
+"occurrences":6
+"relationship":"recurring on investigated asset"
+}
+2:{
+"alarm_name":"Bearing Temperature High"
+"occurrences":6
+"relationship":"recurring on investigated asset"
+}
+]
+"trace":{
+"trace_id":"360dd348-1a46-4e2b-8005-0b300d2ec0d4"
+"x_client_id":"alarm-mcp-server"
+"x_metadata_tag":"copilot-investigation"
+}
+}
+"api_recommendations":{
+"alarm_id":"ALM-BFP101-001"
+"recommended_actions":[
+0:"Verify suction and discharge pressure against approved operating limits."
+1:"Check pump vibration, bearing temperature and seal leakage."
+2:"Confirm suction strainer condition and upstream supply stability."
+3:"Follow the approved pump operating procedure; escalate if limits are exceeded."
+]
+"basis":[
+0:"alarm severity"
+1:"recurrence history"
+2:"asset context"
+]
+"trace":{
+"trace_id":"360dd348-1a46-4e2b-8005-0b300d2ec0d4"
+"x_client_id":"alarm-mcp-server"
+"x_metadata_tag":"copilot-investigation"
+}
+}
+"alarms":[
+0:{
+"alarm_id":"ALM-BFP101-001"
+"asset_id":"BFP-101"
+"alarm_name":"Discharge Pressure Low"
+"severity":"critical"
+"status":"active"
+"start_time":"2026-12-25T06:55:50.564789+00:00"
+"end_time":NULL
+"ack_delay_minutes":3
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+1:{
+"alarm_id":"ALM-BFP101-002"
+"asset_id":"BFP-101"
+"alarm_name":"Suction Pressure Low"
+"severity":"high"
+"status":"active"
+"start_time":"2026-12-21T06:55:50.564789+00:00"
+"end_time":NULL
+"ack_delay_minutes":5
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+2:{
+"alarm_id":"ALM-BFP101-003"
+"asset_id":"BFP-101"
+"alarm_name":"Bearing Temperature High"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-12-17T06:55:50.564789+00:00"
+"end_time":"2026-12-18T06:55:50.564789+00:00"
+"ack_delay_minutes":7
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+3:{
+"alarm_id":"ALM-BFP101-004"
+"asset_id":"BFP-101"
+"alarm_name":"Discharge Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-12-13T06:55:50.564789+00:00"
+"end_time":"2026-12-14T06:55:50.564789+00:00"
+"ack_delay_minutes":9
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+4:{
+"alarm_id":"ALM-BFP101-005"
+"asset_id":"BFP-101"
+"alarm_name":"Suction Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-12-09T06:55:50.564789+00:00"
+"end_time":"2026-12-10T06:55:50.564789+00:00"
+"ack_delay_minutes":11
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+5:{
+"alarm_id":"ALM-BFP101-006"
+"asset_id":"BFP-101"
+"alarm_name":"Bearing Temperature High"
+"severity":"critical"
+"status":"cleared"
+"start_time":"2026-12-05T06:55:50.564789+00:00"
+"end_time":"2026-12-06T06:55:50.564789+00:00"
+"ack_delay_minutes":13
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+6:{
+"alarm_id":"ALM-BFP101-007"
+"asset_id":"BFP-101"
+"alarm_name":"Discharge Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-12-01T06:55:50.564789+00:00"
+"end_time":"2026-12-02T06:55:50.564789+00:00"
+"ack_delay_minutes":15
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+7:{
+"alarm_id":"ALM-BFP101-008"
+"asset_id":"BFP-101"
+"alarm_name":"Suction Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-11-27T06:55:50.564789+00:00"
+"end_time":"2026-11-28T06:55:50.564789+00:00"
+"ack_delay_minutes":3
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+8:{
+"alarm_id":"ALM-BFP101-009"
+"asset_id":"BFP-101"
+"alarm_name":"Bearing Temperature High"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-11-23T06:55:50.564789+00:00"
+"end_time":"2026-11-24T06:55:50.564789+00:00"
+"ack_delay_minutes":5
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+9:{
+"alarm_id":"ALM-BFP101-010"
+"asset_id":"BFP-101"
+"alarm_name":"Discharge Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-11-19T06:55:50.564789+00:00"
+"end_time":"2026-11-20T06:55:50.564789+00:00"
+"ack_delay_minutes":7
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+10:{
+"alarm_id":"ALM-BFP101-011"
+"asset_id":"BFP-101"
+"alarm_name":"Suction Pressure Low"
+"severity":"critical"
+"status":"cleared"
+"start_time":"2026-11-15T06:55:50.564789+00:00"
+"end_time":"2026-11-16T06:55:50.564789+00:00"
+"ack_delay_minutes":9
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+11:{
+"alarm_id":"ALM-BFP101-012"
+"asset_id":"BFP-101"
+"alarm_name":"Bearing Temperature High"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-11-11T06:55:50.564789+00:00"
+"end_time":"2026-11-12T06:55:50.564789+00:00"
+"ack_delay_minutes":11
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+12:{
+"alarm_id":"ALM-BFP101-013"
+"asset_id":"BFP-101"
+"alarm_name":"Discharge Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-11-07T06:55:50.564789+00:00"
+"end_time":"2026-11-08T06:55:50.564789+00:00"
+"ack_delay_minutes":13
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+13:{
+"alarm_id":"ALM-BFP101-014"
+"asset_id":"BFP-101"
+"alarm_name":"Suction Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-11-03T06:55:50.564789+00:00"
+"end_time":"2026-11-04T06:55:50.564789+00:00"
+"ack_delay_minutes":15
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+14:{
+"alarm_id":"ALM-BFP101-015"
+"asset_id":"BFP-101"
+"alarm_name":"Bearing Temperature High"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-10-30T06:55:50.564789+00:00"
+"end_time":"2026-10-31T06:55:50.564789+00:00"
+"ack_delay_minutes":3
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+15:{
+"alarm_id":"ALM-BFP101-016"
+"asset_id":"BFP-101"
+"alarm_name":"Discharge Pressure Low"
+"severity":"critical"
+"status":"cleared"
+"start_time":"2026-10-26T06:55:50.564789+00:00"
+"end_time":"2026-10-27T06:55:50.564789+00:00"
+"ack_delay_minutes":5
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+16:{
+"alarm_id":"ALM-BFP101-017"
+"asset_id":"BFP-101"
+"alarm_name":"Suction Pressure Low"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-10-22T06:55:50.564789+00:00"
+"end_time":"2026-10-23T06:55:50.564789+00:00"
+"ack_delay_minutes":7
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+17:{
+"alarm_id":"ALM-BFP101-018"
+"asset_id":"BFP-101"
+"alarm_name":"Bearing Temperature High"
+"severity":"high"
+"status":"cleared"
+"start_time":"2026-10-18T06:55:50.564789+00:00"
+"end_time":"2026-10-19T06:55:50.564789+00:00"
+"ack_delay_minutes":9
+"description":"Recurring operating alarm; verify process conditions and equipment health."
+}
+]
+}
+MCP execution trace — request and response preview
+
+search_assets · success
+
+{'query': 'Boiler Feed Pump 101', 'limit': 10}
+{'items': [{'asset_id': 'BFP-101', 'name': 'Boiler Feed Pump 101', 'unit': 'Unit 2', 'area': 'Boiler House', 'type': 'Pump', 'criticality': 'A', 'site': 'EastRefinery', 'related_assets': ['MOTOR-101', 'BFP-102'], 'description': 'Boiler feed water pump serving Unit 2.'}, {'asset_id': 'MOTOR-101', 'name': 'Boiler Feed Pump 101 Motor', 'unit': 'Unit 2', 'area': 'Boiler House', 'type': 'Motor', 'criticality': 'A', 'site': 'EastRefinery', 'related_assets': ['BFP-101']}], 'total': 2}
+
+get_asset_metadata · success
+
+{'asset_id': 'BFP-101'}
+{'asset_id': 'BFP-101', 'name': 'Boiler Feed Pump 101', 'unit': 'Unit 2', 'area': 'Boiler House', 'type': 'Pump', 'criticality': 'A', 'site': 'EastRefinery', 'related_assets': ['MOTOR-101', 'BFP-102'], 'description': 'Boiler feed water pump serving Unit 2.', 'metadata': {'manufacturer': 'Industrial Rotating Equipment Co.', 'commissioned_year': 2018}}
+
+get_alarms · success
+
+{'asset_id': 'BFP-101', 'page': 1, 'page_size': 100}
+{'items': [{'alarm_id': 'ALM-BFP101-001', 'asset_id': 'BFP-101', 'alarm_name': 'Discharge Pressure Low', 'severity': 'critical', 'status': 'active', 'start_time': '2026-12-25T06:55:50.564789+00:00', 'end_time': None, 'ack_delay_minutes': 3, 'description': 'Recurring operating alarm; verify process conditions and equipment health.'}, {'alarm_id': 'ALM-BFP101-002', 'asset_id': 'BFP-101', 'alarm_name': 'Suction Pressure Low', 'severity': 'high', 'status': 'active', 'start_time': '2026-12-21T06:55:50.564789+00:00', 'end_time': None, 'ack_delay_minutes': 5, 'description': 'Recurring operating alarm; verify process conditions and equipment health.'}, {'alarm_id': 'ALM-BFP101-003', 'asset_id': 'BFP-101', 'alarm_name': 'Bearing Temperature High', 'severity': 'high', 'status': 'cleared', 'start_time': '2026-12-17T06:55:50.564789+00:00', 'end_time': '2026-12-18T06:55:50.564789+00:00', 'ack_delay_minutes': 7, 'description': 'Recurring operating alarm; verify process conditions and equipment health.'}, {'alarm_id': 'ALM-BFP101-004', 'asset_id': 'BFP-101', 'alarm_name': 'Discharge Pressure Low', 'severity': 'high', 'status': 'cleared', 'start_time': '2026-12-13T06:55:50.564789+00:00', 'end_time
+
+get_alarm_summary · success
+
+{'asset_id': 'BFP-101', 'start_time': '2026-09-27T07:02:54.027429+00:00', 'end_time': '2026-12-26T07:02:54.027429+00:00', 'trace_id': '360dd348-1a46-4e2b-8005-0b300d2ec0d4'}
+{'asset_ids': ['BFP-101'], 'alarm_count': 18, 'recurring_rate': 1.0, 'avg_ack_delay': 8.3, 'groups': {'Discharge Pressure Low': 6, 'Suction Pressure Low': 6, 'Bearing Temperature High': 6}, 'trace': {'trace_id': '360dd348-1a46-4e2b-8005-0b300d2ec0d4', 'x_client_id': 'alarm-mcp-server', 'x_metadata_tag': 'copilot-investigation'}}
+
+correlate_alarms · success
+
+{'asset_id': 'BFP-101', 'start_time': '2026-09-27T07:02:54.027429+00:00', 'end_time': '2026-12-26T07:02:54.027429+00:00', 'trace_id': '360dd348-1a46-4e2b-8005-0b300d2ec0d4'}
+{'method': 'cooccurrence', 'correlated_patterns': [{'alarm_name': 'Discharge Pressure Low', 'occurrences': 6, 'relationship': 'recurring on investigated asset'}, {'alarm_name': 'Suction Pressure Low', 'occurrences': 6, 'relationship': 'recurring on investigated asset'}, {'alarm_name': 'Bearing Temperature High', 'occurrences': 6, 'relationship': 'recurring on investigated asset'}], 'trace': {'trace_id': '360dd348-1a46-4e2b-8005-0b300d2ec0d4', 'x_client_id': 'alarm-mcp-server', 'x_metadata_tag': 'copilot-investigation'}}
+
+score_alarm_priority · success
+
+{'alarm_id': 'ALM-BFP101-001'}
+{'alarm_id': 'ALM-BFP101-001', 'priority_score': 90, 'priority': 'P1', 'factors': ['severity', 'asset criticality', 'recurrence']}
+
+get_operator_recommendations · success
+
+{'alarm_id': 'ALM-BFP101-001', 'trace_id': '360dd348-1a46-4e2b-8005-0b300d2ec0d4'}
+{'alarm_id': 'ALM-BFP101-001', 'recommended_actions': ['Verify suction and discharge pressure against approved operating limits.', 'Check pump vibration, bearing temperature and seal leakage.', 'Confirm suction strainer condition and upstream supply stability.', 'Follow the approved pump operating procedure; escalate if limits are exceeded.'], 'basis': ['alarm severity', 'recurrence history', 'asset context'], 'trace': {'trace_id': '360dd348-1a46-4e2b-8005-0b300d2ec0d4', 'x_client_id': 'alarm-mcp-server', 'x_metadata_tag': 'copilot-investigation'}}
+
+Document evidence
+bfp-troubleshooting-guide.md · chunk-2 · troubleshooting_guide · relevance 0.6041
+
+Document scope: BFP-101
+
+Recurrence and correlation
+Repeated alarms should be grouped by equipment and timestamp. Review whether suction pressure, discharge pressure, and bearing temperature alarms occur within a short time interval. Temporal association is a clue for investigation, not proof of causation. Confirm the sequence with process trends and operator logs.
+
+bfp-101-operating-procedure.md · chunk-0 · operating_procedure · relevance 0.5932
+
+Document scope: BFP-101
+
+Boiler Feed Pump 101 — Operating Procedure
+bfp-101-operating-procedure.md · chunk-3 · operating_procedure · relevance 0.5879
+
+Document scope: BFP-101
+
+Low discharge pressure troubleshooting
+A low discharge pressure alarm can be associated with inadequate suction supply, a restricted suction strainer, incorrect valve lineup, air ingress, pump wear, or a change in downstream demand. Check the pressure instruments against a trusted local indication where the site procedure permits. Review suction pressure, flow, motor current, and recent operating changes together before assigning a cause. Repeated alarms should be escalated to the shift supervisor and reliability engineer for trend review.
+
+alarm-philosophy.md · chunk-2 · alarm_philosophy · relevance 0.5862
+
+Document scope: GLOBAL
+
+Alarm handling principles
+Alarms communicate abnormal conditions requiring operator awareness or action. Priority should reflect consequence, response time, and operator action. Repeated alarms should be investigated for process causes, instrument faults, configuration issues, and poor alarm design. Alarm count alone does not establish risk.
+
+bfp-101-operating-procedure.md · chunk-2 · operating_procedure · relevance 0.5583
+
+Document scope: BFP-101
+
+Normal operating checks
+Before changing operating conditions, confirm the pump is in the approved operating lineup and compare suction and discharge pressure with the current site operating limits. Verify that the suction source is available, suction isolation valves are in their required positions, and the suction strainer differential pressure is within the approved limit. Do not infer a safe setpoint from alarm history.
+
+bfp-101-operating-procedure.md · chunk-1 · operating_procedure · relevance 0.5434
+
+Document scope: BFP-101
+
+Document ID: SOP-BFP-101 | Revision: 3 | Applies to: Unit 2 boiler feed pump systems
+
+bfp-101-operating-procedure.md · chunk-4 · operating_procedure · relevance 0.5118
+
+Document scope: BFP-101
+
+High bearing temperature and vibration
+If bearing temperature or vibration alarms occur with pressure deviations, inspect trends and equipment condition. Follow the approved isolation and permit process before any intrusive inspection. Do not touch rotating equipment or remove guards while the pump is running. Escalate any high-high condition or abnormal noise according to the site emergency response procedure.
+
+bfp-troubleshooting-guide.md · chunk-0 · troubleshooting_guide · relevance 0.4783
+
+Document scope: BFP-101
+
+Document ID: ENG-GUIDE-BFP-04 | Revision: 2 | Equipment: Centrifugal boiler feed pumps
+
+Answer generation details
+
+{
+"mode":"llm"
+"provider":"groq"
+"model":"openai/gpt-oss-120b"
+}
+Decision support only. Follow current controlled site procedures; no control actions are executed.
+
+Ask about alarms, recurring patterns, causes or procedures…
+
