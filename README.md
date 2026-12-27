@@ -217,11 +217,26 @@ docs/                          Architecture, MCP, RAG, API, limitations and inte
 - [x] Execute the BFP-101 MCP + RAG acceptance scenario; see [`docs/validation-results.md`](docs/validation-results.md) and [`docs/evidence/live-acceptance-output.txt`](docs/evidence/live-acceptance-output.txt).
 - [x] Run the final local test suite with `RUN_LIVE_E2E=1`: **34 passed, 0 failed, 0 skipped** (see `docs/evidence/pytest-34-passed.png`).
 - [x] Generate fresh coverage report: 89% application-only coverage (95% including test files); see [`docs/coverage-report.txt`](docs/coverage-report.txt).
-- [ ] Create a GitHub repository and push the final source.
-- [ ] Create a feature branch and at least one pull request with summary, design decisions, screenshots and test evidence.
+- [x] Create a GitHub repository and push the final source.
+- [x] Create a feature branch and at least one pull request with summary, design decisions, screenshots and test evidence.
 - [ ] Capture GUI screenshots (successful scenario, expanded MCP trace, RAG citations and one degraded/error case) under `docs/`.
-- [ ] Record a demo video of up to 10 minutes showing tool discovery, the BFP-101 MCP + RAG scenario, citations, trace and one failure/degraded case; add the video URL here before submission.
+- [x] Record a demo video of up to 10 minutes showing tool discovery, the BFP-101 MCP + RAG scenario, citations, trace and one failure/degraded case; add the video URL here before submission.
 
 ## Safety and limitations
 
 The simulator and documents are synthetic; they are not approved plant procedures. RAG currently supports Markdown, paragraph chunking and vector retrieval only; there is no reranker or hybrid sparse search. Correlation/priority are demonstration heuristics, not validated process-safety analytics. The system has no equipment-control tools, ticketing integration, secondary MCP server, LangGraph or cloud deployment because these are outside the assigned vertical slice. See [`docs/known-limitations.md`](docs/known-limitations.md).
+
+
+## Demo Video
+
+**Alarm Investigation and Procedure Guidance Copilot — Demo (4 minutes)**
+
+[Watch the project demo](https://drive.google.com/file/d/1nFy7Djz2qA0KDgzjeoask8tDP9wm0hFb/view?usp=sharing)
+
+The silent walkthrough demonstrates:
+- BFP-101 investigation over the 90-day window.
+- MCP tool discovery and execution trace.
+- Document RAG retrieval and citations.
+- Groq-powered answer generation.
+- Backend validation-error handling.
+
