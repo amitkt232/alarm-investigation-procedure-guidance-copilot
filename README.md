@@ -219,7 +219,7 @@ docs/                          Architecture, MCP, RAG, API, limitations and inte
 - [x] Generate fresh coverage report: 89% application-only coverage (95% including test files); see [`docs/coverage-report.txt`](docs/coverage-report.txt).
 - [x] Create a GitHub repository and push the final source.
 - [x] Create a feature branch and at least one pull request with summary, design decisions, screenshots and test evidence.
-- [ ] Capture GUI screenshots (successful scenario, expanded MCP trace, RAG citations and one degraded/error case) under `docs/`.
+- [x] Capture GUI screenshots (successful scenario, expanded MCP trace, RAG citations and one degraded/error case) under `docs/`.
 - [x] Record a demo video of up to 10 minutes showing tool discovery, the BFP-101 MCP + RAG scenario, citations, trace and one failure/degraded case; add the video URL here before submission.
 
 ## Safety and limitations
